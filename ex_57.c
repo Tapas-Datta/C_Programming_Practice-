@@ -7,6 +7,7 @@ int main () {
     int y ;
     int count = 0 ;
     double percentage ;
+    int attendance_list[5];
     for ( y = 0 ; y < 5 ; y++){
         count = 0;
          printf("Enter the name:");
@@ -16,6 +17,7 @@ int main () {
             scanf(" %14[^\n]",attendance);{
                 if(strcmp(attendance , "present") == 0){
                     count += 1;
+
                 }
 
                 else if (strcmp(attendance , "absent") == 0){
