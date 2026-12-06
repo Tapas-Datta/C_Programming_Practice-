@@ -17,7 +17,7 @@ int main () {
         }
         goals[x] = total_goal;
         entire_tur_goa += total_goal;
-        printf("Team name is%s\n",team_name);
+        printf("Team name is:it %s\n",team_name);
         printf("Total goal%d\n",total_goal);
     }
     int high = goals[0];
