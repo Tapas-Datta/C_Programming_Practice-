@@ -4,7 +4,7 @@ int main () {
     for (int i  = 0 ; i < 7 ; i++){
         printf("Enter your electricy consumption");
         scanf("%d",&weekly_list[i]);
-        if (weekly_list < 0 ){
+        if (weekly_list[i] < 0 ){
             printf("Consumption list can not be negative: ");
             return 0 ;
         }
@@ -25,9 +25,11 @@ int main () {
             count_1 += 1;
         }
         if (weekly_list[z] > highest){
+            highest = weekly_list[z];
             high_index = z;
         }
-        if (weekly_list[z] > lowest){
+        if (weekly_list[z] ><lowest){
+            lowest = weekly_list[z];
             low_index = z;
         }
     }
@@ -36,8 +38,9 @@ int main () {
     printf("average consumption:%.2f\n", average );
     printf("Consumption more than 10kwh:%d\n",count);
     printf("Consumption less than 5kwh:%d\n",count_1);
-    printf("Highest use day number is:%d\n",weekly_list[high_index]);
-    printf("lowest use day number is:%d\n",weekly_list[low_index]);
+    printf("Highest use day number is:%d\n",high_index + 1);
+    printf("Lowest use day number is:%d\n",low_index + 1);
+   
     return 0 ;
 
 
