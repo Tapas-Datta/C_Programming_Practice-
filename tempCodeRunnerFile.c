@@ -1,55 +1,67 @@
 #include <stdio.h>
 #include<string.h>
-int main (){
-    int number ;
-    printf("Enter how many bus stop things you want to calculate: ");
+int main () {
+    int number; 
+    printf("Enter how many slot you want to calculate:  ");
     scanf("%d",&number);
-    char bus_stop_name[100][number];
-    int boarding_number[number];
-    int depart_number[number];
-    for ( int x = 0 ; x < number ; x++){
-        printf("Enter the bus stop name: ");
-        scanf(" %99[^\n",bus_stop_name[x]);
-        for ( int y = 0 ; y < x ; y++){
-            if(strcmp(bus_stop_name[x],bus_stop_name[y]) == 0){
-                printf("Bus stop are already there");
+    if (number <= 0){
+    printf("Invalid number");
+    return 0;
+}
+    char slot_id[number][100];
+    char rego [number][100];
+    char vehicle_type[number][100];
+    int parking_hour[number];
+    int price ;
+    int final_price[number];
+    int bike_count =  0 ;
+    for (int i = 0 ; i < number ; i++){
+        printf("Enter the slot ID: ");
+        scanf(" %99[^\n]", slot_id[i]);
+        for (int j = 0 ; i < j ; j++){
+            if (strcmp(slot_id[i],slot_id[j]) == 0 ){
+                printf("slot id already exists: ");
                 return 0 ;
             }
         }
-            printf("Enter how many passenger just boarding: ");
-            scanf("%d",&boarding_number[y]);
-            if (boarding_number[x] < 0){
-                printf("Boarding number can not be negative: ");
-            }
-            printf("Enter how many passenger just leaving: ");
-            scanf("%d",&depart_number[y]);
-
-             if (depart_number[x] < 0){
-                printf("depart  number can not be negative: ");
-            }
-            if (depart_number[y] > boarding_number[y]){
-                printf("Invalid number");
-            }
-            int total_passenger = boarding_number[y] - depart_number[y];
-            printf("Total passenfer now:%d\n",total_passenger);
-    }
-    int total_depart_passenger = 0 ;
-    int total_boarding_passenger = 0;
-    int highest = boarding_number[0];
-    int high_index = 0 ;
-     for ( int k = 0 ; k < number ; k++){
-        total_boarding_passenger += boarding_number[k];
-        if (boarding_number[k] > highest){
-            highest = boarding_number[k];
-            high_index = k ;
+        printf("Enter the regstration number: ");
+        scanf(" %99[^\n]",rego[i]);
+        printf("Enter your vehicle type: ");
+        scanf(" %99[^\n]",vehicle_type[i]);
+        if(strcmp(vehicle_type[i] ,"car") == 0){
+            price = 5;
         }
-        total_depart_passenger += depart_number[k];
+        else if(strcmp(vehicle_type[i] ,"bike") == 0){
+            price = 2;
+            bike_count +=1 ;
+        }
+        else if(strcmp(vehicle_type[i] ,"truck") == 0){
+            price = 8;
+        }
+        else{
+            printf("Car type is not valid");
+            return 0 ;
+        }
+        printf("Enter the parking hours: ");
+        scanf("%d",&parking_hour[i]);
+        if( parking_hour[i] < 0){
+            printf("Parking hours can not be negative: ");
+            return 0;
+        }
+        final_price[i] = price * parking_hour[i]; 
+        printf("you price is:%d\n",final_price[i]);
+    }
+    int total = 0 ;
+    int index = 0;
+     for (int k = 0 ; k < number ; k++){
+        total += final_price[k];
+        index = k;
      }
-    int total = total_boarding_passenger - total_depart_passenger ; 
-    printf("Total boarded:%d\n",total_boarding_passenger);
-    printf("total departed:%d\n",total_depart_passenger);
-    printf("total passenger after all stop is:%d\n",total);
-    printf("Highest passenger boarded and the name of that is:%s\n",bus_stop_name[high_index]);
+
+    printf("total bike is:%d\n",bike_count);
+    printf("Total is:%d\n",total);
+    printf("Highest paying reg num is :%s\n",rego[index]);
+    printf("Highest paying slot id num is :%s\n",slot_id[index]);
 
     return 0 ;
 }
