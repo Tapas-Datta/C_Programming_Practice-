@@ -4,16 +4,16 @@ int main () {
     int total = 0 ;
     int count = 0 ;
     int count_1 = 0 ;
-    int high = car_list[0];
+    int high = 0;
     int index = 0 ;
         for ( int x = 0 ; x < 7 ; x++){
         printf("Enter the car number each road: ");
         scanf("%d",&car_list[x]);
-        total +=car_list[x];
         if (car_list[x] < 0 ){
             printf("Car number can not be negative");
             return 0 ;
         }
+        total +=car_list[x];
         if (car_list[x] > 50) {
             count += 1;
         }
@@ -30,6 +30,6 @@ int main () {
     printf("Average number car in the road is:%.2f\n",average);
     printf("More than 50 cars:%d\n",count);
     printf("lessthan 10 cars:%d\n",count_1);
-    printf("Highest number car%d and road number is:%d\n",high,index);
+    printf("Highest number car%d and road number is:%d\n",high,index+1);
     return 0 ;
 }
