@@ -13,8 +13,8 @@ int main () {
         }
        }
         printf("Enter the emergency level: ");
-        scanf("%d",&emergency_list[x]);
-        if (emergency_list[x] < 0 && emergency_list[x] > 5){
+        scanf("%d",&emergency_list[x]); 
+        if (emergency_list[x] < 0 || emergency_list[x] > 5){
             printf("Enter the correct level: ");
         }
     }
@@ -39,6 +39,7 @@ int main () {
         printf("total emergenct level:%d\n",total);
         printf("level 4 and pateint is:%d\n",count);
         printf("level 1 and pateint is:%d\n",count_1);
+        printf("Most emergecy level  is%d\n",emergency_list[high_1]);
         printf("Most emergecy level patient is%s\n",id_name[high_1]);
         return 0 ;
     }
