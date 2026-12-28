@@ -9,7 +9,6 @@ int main (){
     for (int x = 0 ; x < 20 ; x++){
         printf("Enter the number serially: ");
         scanf("%d",&number[x]);
-
         if ( number[x] < 1 || number[x] > 5){
             printf("Score must be between 1 and 5\n");
             x--;
